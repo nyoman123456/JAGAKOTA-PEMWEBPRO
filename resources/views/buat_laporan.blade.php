@@ -149,8 +149,8 @@
     <h2 class="fw-bold mt-4 mb-2">Tulis, Unggah, Perubahan.</h2>
     
     <div class="form-card">
-        <form action="{{ url('/laporan/buat') }}" method="POST" enctype="multipart/form-data" id="reportForm">
-            @csrf
+        <form action="{{ route('laporan.store') }}" method="POST" enctype="multipart/form-data">
+    @csrf
             <div class="row">
                 <div class="col-lg-7 pe-lg-5">
                     <div class="mb-3">

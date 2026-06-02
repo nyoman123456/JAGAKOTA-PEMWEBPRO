@@ -24,6 +24,7 @@ protected $fillable = [
     'password', // WAJIB ADA
     'nik',
     'phone',
+    'bio',
 ];
 
     /**
@@ -49,8 +50,9 @@ protected $fillable = [
         ];
     }
 
-    public function reports()
-    {
-        return $this->hasMany(Report::class);
-    }
+public function reports()
+{
+    // Pastikan nama modelnya 'Report' (sesuaikan dengan nama model laporanmu)
+    return $this->hasMany(\App\Models\Report::class);
+}
 }

@@ -9,6 +9,12 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
+    // Show login form
+    public function showLoginForm()
+    {
+        return view('login');
+    }
+
     // Register a new user
     public function register(Request $request)
 {
@@ -90,4 +96,5 @@ public function login(Request $request)
             'user' => $user
         ]);
     }
+
 }

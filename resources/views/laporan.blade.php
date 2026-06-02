@@ -30,14 +30,24 @@
         color: #555;
     }
 
-    /* Tombol-tombol */
     .btn-sage { background-color: #6A8E72; color: white; border: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; }
     .btn-sage:hover { background-color: #587960; color: white; }
     .btn-gray { background-color: #D9D9D9; color: #333; border: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; }
-    .btn-gold { background-color: #D6B656; color: white; border: none; width: 100%; padding: 8px; border-radius: 8px; font-weight: 600; text-align: center; text-decoration: none; display: block; }
+    
+    .btn-gold {
+        background-color: #D6B656;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+    }
     .btn-gold:hover { background-color: #c4a548; color: white; }
 
-    /* Card Laporan */
     .report-card {
         background: white;
         border-radius: 12px;
@@ -50,7 +60,7 @@
     .report-img-wrapper { position: relative; height: 180px; background-color: #ddd; }
     .report-img { width: 100%; height: 100%; object-fit: cover; }
     
-    .badge-status { position: absolute; top: 10px; right: 10px; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: #333; }
+    .badge-status { position: absolute; top: 10px; right: 10px; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: #333; z-index: 10; }
     .status-diterima { background-color: #A3D9A5; } 
     .status-diproses { background-color: #FCEEB5; } 
     .status-ditolak { background-color: #FFB3B3; }
@@ -88,18 +98,18 @@
     </div>
 
     <div class="row g-4 mb-5">
-        {{-- LOOP DATA DARI DATABASE --}}
         @forelse($reports as $report)
         <div class="col-md-3">
             <div class="report-card">
                 <div class="report-img-wrapper">
-                    @if($report->image_path)
+                    @if($report->image_path && file_exists(public_path('storage/' . $report->image_path)))
+                        <img src="{{ asset('storage/' . $report->image_path) }}" class="report-img" alt="Foto Laporan">
+                    @elseif($report->image_path)
                         <img src="{{ asset('storage/' . $report->image_path) }}" class="report-img" alt="Foto Laporan">
                     @else
                         <img src="{{ asset('image/jalanrusak.png') }}" class="report-img" alt="Default">
                     @endif
 
-                    {{-- Logika Warna Status --}}
                     @php
                         $statusClass = 'status-diproses';
                         if($report->status == 'diterima' || $report->status == 'selesai') $statusClass = 'status-diterima';
@@ -120,19 +130,19 @@
                         <span>{{ $report->created_at->format('d/m/Y') }}</span>
                     </div>
 
-                    {{-- LINK DETAIL DENGAN ID DINAMIS --}}
                     <a href="{{ route('laporan.show', $report->id) }}" class="btn btn-gold">Lihat Detail</a>
                 </div>
             </div>
         </div>
         @empty
         <div class="col-12 text-center py-5">
-            <h5 class="text-muted">Belum ada laporan yang dibuat.</h5>
+            <h5 class="text-muted">Belum ada laporan yang tersedia.</h5>
             <a href="{{ route('laporan.create') }}" class="btn btn-sage mt-2">Buat Laporan Sekarang</a>
         </div>
         @endforelse
     </div>
 
+    @if($reports->hasPages())
     <div class="pagination-bar d-flex justify-content-between align-items-center shadow-sm">
         <div class="fw-bold small">
             Total {{ $reports->total() }} Laporan
@@ -141,6 +151,7 @@
             {{ $reports->links('pagination::bootstrap-4') }}
         </div>
     </div>
+    @endif
 </div>
 
 <div style="height: 100px;"></div>

@@ -4,25 +4,12 @@
 
 @section('content')
 <style>
-    /* --- Styles (Menggunakan style yang sama dengan Profil) --- */
-    body {
-        background-color: #FEF9F0;
-        min-height: 100vh;
-    }
+    body { background-color: #FEF9F0; min-height: 100vh; }
 
-    /* Navbar Custom */
-    .navbar-custom {
-        background-color: #FEF9F0;
-        padding: 15px 0;
-        border-bottom: 1px solid #e0d0b0;
-    }
-    .nav-link { color: #333; font-weight: 600; margin: 0 10px; }
-    
     /* Sidebar */
     .sidebar-card {
-        background-color: #A9C4A8; 
+        background-color: #6A8E72; 
         border-radius: 12px;
-        overflow: hidden;
         padding: 20px;
         color: white;
         height: 100%;
@@ -39,108 +26,138 @@
         border-radius: 8px;
     }
     .sidebar-menu-item:hover { color: #eee; }
+    .sidebar-menu-item.active { background-color: #55755E; color: white; }
+    .sidebar-menu-item.inactive { color: #000; }
 
-    /* Logic Menu Aktif/Tidak Aktif */
-    .sidebar-menu-item.active {
-        background-color: #55755E; /* Hijau Gelap untuk menu aktif */
-        color: white;
+    /* --- Report Cards Styles --- */
+    .report-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border: none;
+        margin-bottom: 20px;
+        transition: transform 0.2s;
     }
-    .sidebar-menu-item.inactive {
-        color: #333; /* Teks gelap untuk menu tidak aktif */
+    .report-card:hover { transform: translateY(-5px); }
+    
+    .card-img-container {
+        height: 180px;
+        overflow: hidden;
+        background-color: #F2E8D5;
+        position: relative;
+    }
+    .card-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
-    /* --- Content Area (Empty State) --- */
+    .status-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+    .status-diproses { background-color: #FCEEB5; color: #856404; }
+    .status-diterima { background-color: #A3D9A5; color: #1e4620; }
+    .status-ditolak { background-color: #FFB3B3; color: #721c24; }
+
+    .card-content { padding: 20px; }
+    .card-date { font-size: 0.8rem; color: #888; margin-bottom: 5px; }
+    .card-title { font-weight: 800; font-size: 1.1rem; color: #333; margin-bottom: 10px; }
+
+    /* --- Empty State --- */
     .empty-state-card {
         background: white;
         border-radius: 12px;
         padding: 60px 20px;
         text-align: center;
         box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
     }
-
-    .icon-box {
-        font-size: 4rem;
-        color: #333;
-        margin-bottom: 20px;
-    }
-
+    .icon-box { font-size: 4rem; color: #333; margin-bottom: 20px; }
     .btn-sage {
         background-color: #6A8E72;
         color: white;
-        border: none;
         padding: 10px 30px;
         border-radius: 8px;
         font-weight: 700;
         text-decoration: none;
+        display: inline-block;
     }
-    .btn-sage:hover { background-color: #587960; color: white; }
-
 </style>
 
-<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="{{ url('/dashboard') }}">
-        <img src="https://placehold.co/40" alt="Logo" width="40" height="40" class="me-2">
-        <span class="fw-bold" style="color: #B88A4D;">JagaKota</span>
-    </a>
-    <div class="collapse navbar-collapse justify-content-center">
-      <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link" href="{{ url('/dashboard') }}">Beranda</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ url('/laporan') }}">Laporan</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ url('/laporan/buat') }}">Buat Laporan</a></li>
-      </ul>
-    </div>
-    <div class="d-flex align-items-center">
-        <a href="{{ url('/profile') }}" class="text-dark">
-             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
-                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
-            </svg>
-        </a>
-    </div>
-  </div>
-</nav>
-
 <div class="container py-5">
-    <div class="row" style="min-height: 500px;"> <div class="col-md-3 mb-4">
+    <div class="row" style="min-height: 500px;">
+        <div class="col-md-3 mb-4">
             <div class="sidebar-card">
-                <a href="{{ url('/profile') }}" class="sidebar-menu-item inactive">
-                    Profil Diri
-                </a>
-                
-                <a href="#" class="sidebar-menu-item active">
-                    Riwayat Laporan
-                </a>
-                
-                <a href="{{ url('/leaderboard') }}" class="sidebar-menu-item inactive">
-                    Papan Peringkat
-                </a>
+                <a href="{{ url('/profile') }}" class="sidebar-menu-item inactive">Profil Diri</a>
+                <a href="#" class="sidebar-menu-item active">Riwayat Laporan</a>
+                <a href="{{ url('/leaderboard') }}" class="sidebar-menu-item inactive">Papan Peringkat</a>
             </div>
         </div>
 
         <div class="col-md-9">
-            <div class="empty-state-card">
-                <div class="icon-box">
-                    <i class="bi bi-x-square"></i>
-                </div>
-                
-                <h4 class="fw-bold mb-3">Tidak ada riwayat laporan</h4>
-                
-                <p class="text-muted mb-4" style="max-width: 500px;">
-                    Mulai buat laporan untuk mengisi riwayat dan kumpulkan poin untuk meningkatkan peringkat
-                </p>
-                
-                <a href="{{ url('/laporan/buat') }}" class="btn btn-sage">
-                    Buat Laporan
-                </a>
+            <div class="row">
+                @forelse($reports as $report)
+                    <div class="col-md-6 mb-4">
+                        <div class="report-card">
+                            <div class="card-img-container">
+                                @if($report->image_path)
+                                    <img src="{{ asset('storage/' . $report->image_path) }}" alt="Foto Laporan">
+                                @else
+                                    <div class="d-flex align-items-center justify-content-center h-100">
+                                        <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                                    </div>
+                                @endif
+                                
+                                {{-- Badge Status --}}
+                                @php
+                                    $statusSlug = strtolower($report->status);
+                                    $badgeClass = 'status-diproses';
+                                    if(in_array($statusSlug, ['diterima', 'selesai'])) $badgeClass = 'status-diterima';
+                                    if($statusSlug == 'ditolak') $badgeClass = 'status-ditolak';
+                                @endphp
+                                <span class="status-badge {{ $badgeClass }}">{{ $report->status }}</span>
+                            </div>
+                            
+                            <div class="card-content">
+                                <div class="card-date">{{ $report->created_at->format('d F Y') }}</div>
+                                <h5 class="card-title text-truncate">{{ $report->title }}</h5>
+                                <p class="text-muted small text-truncate">{{ $report->description }}</p>
+                                <hr>
+                                <a href="{{ route('laporan.show', $report->id) }}" class="btn btn-sm w-100 fw-bold" style="background-color: #F2E8D5; color: #333;">Lihat Detail Laporan</a>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="empty-state-card">
+                            <div class="icon-box">
+                                <i class="bi bi-x-square"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">Tidak ada riwayat laporan</h4>
+                            <p class="text-muted mb-4" style="max-width: 500px;">
+                                Mulai buat laporan untuk mengisi riwayat dan kumpulkan poin untuk meningkatkan peringkat
+                            </p>
+                            <a href="{{ url('/laporan/buat') }}" class="btn btn-sage">Buat Laporan</a>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
+            
+            <div class="d-flex justify-content-center mt-4">
+                {{ $reports->links() }}
             </div>
         </div>
-
     </div>
 </div>
 @endsection

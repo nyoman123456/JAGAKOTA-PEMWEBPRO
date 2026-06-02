@@ -11,18 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('reports', function (Blueprint $table) {
-            //
-        });
-        Schema::create('reports', function (Blueprint $table) {
-    $table->id();
-    $table->string('title');
-    $table->text('description');
-    $table->string('location');
-    $table->string('image')->nullable(); // Simpan nama file foto
-    $table->foreignId('user_id')->constrained(); // Menghubungkan ke pengirim
-    $table->timestamps();
-});
+        // This migration is no longer needed since image is already created
+        // in the initial create_reports_table migration
     }
 
     /**
@@ -30,8 +20,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('reports', function (Blueprint $table) {
-            //
-        });
+        //
     }
 };
